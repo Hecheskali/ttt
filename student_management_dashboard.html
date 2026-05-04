@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduCore — Student Management System</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #0f0f12;
+      --ink2: #3a3a4a;
+      --ink3: #8888a0;
+      --bg: #f4f3f0;
+      --bg2: #eae9e6;
+      --card: #ffffff;
+      --border: rgba(0, 0, 0, 0.07);
+      --accent: #5b4fff;
+      --accent2: #ff5b8d;
+      --accent3: #00c9a7;
+      --accent4: #ffb800;
+      --accent-light: #ede9ff;
+      --r: 14px;
+      --r2: 10px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .shell {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 228px;
+      min-width: 228px;
+      background: var(--ink);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sidebar::before {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: -60px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(91, 79, 255, .35) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .sidebar::after {
+      content: '';
+      position: absolute;
+      top: 80px;
+      right: -80px;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(0, 201, 167, .2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 36px;
+      padding: 0 4px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #5b4fff, #ff5b8d);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .logo-text {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -.3px;
+    }
+
+    .logo-sub {
+      font-size: 10px;
+      color: rgba(255, 255, 255, .35);
+      letter-spacing: .8px;
+      text-transform: uppercase;
+    }
+
+    .nav-section {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, .22);
+      margin: 16px 0 8px 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      color: rgba(255, 255, 255, .5);
+      font-size: 13.5px;
+      font-weight: 400;
+      transition: all .2s;
+      margin-bottom: 2px;
+      position: relative;
+      user-select: none;
+    }
+
+    .nav-item svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      opacity: .65;
+      transition: opacity .2s;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, .08);
+      color: rgba(255, 255, 255, .9);
+    }
+
+    .nav-item:hover svg {
+      opacity: 1;
+    }
+
+    .nav-item.active {
+      background: rgba(91, 79, 255, .25);
+      color: #fff;
+      font-weight: 500;
+    }
+
+    .nav-item.active svg {
+      opacity: 1;
+    }
+
+    .nav-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 3px;
+      height: 60%;
+      background: var(--accent);
+      border-radius: 0 3px 3px 0;
+    }
+
+    .nav-item:active {
+      transform: scale(.97);
+    }
+
+    .nav-badge {
+      margin-left: auto;
+      background: var(--accent2);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 20px;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      border-top: 1px solid rgba(255, 255, 255, .06);
+      padding-top: 16px;
+    }
+
+    .avatar-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .avatar-row:hover {
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5b4fff, #ff5b8d);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .avatar-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: #fff;
+    }
+
+    .avatar-role {
+      font-size: 11px;
+      color: rgba(255, 255, 255, .35);
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .main::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .main::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .main::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, .1);
+      border-radius: 10px;
+    }
+
+    /* TOPBAR */
+    .topbar {
+      display: flex;
+      align-items: center;
+      padding: 16px 28px;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      gap: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .topbar-title span {
+      color: var(--accent);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap svg {
+      position: absolute;
+      left: 12px;
+      width: 15px;
+      height: 15px;
+      stroke: var(--ink3);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .search-wrap input {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px 8px 36px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      color: var(--ink);
+      width: 220px;
+      transition: all .25s;
+      outline: none;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      width: 260px;
+      box-shadow: 0 0 0 3px rgba(91, 79, 255, .1);
+    }
+
+    .search-wrap input::placeholder {
+      color: var(--ink3);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all .2s;
+      position: relative;
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--ink2);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .icon-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .icon-btn:hover svg {
+      stroke: #fff;
+    }
+
+    .notif-dot {
+      position: absolute;
+      top: 7px;
+      right: 8px;
+      width: 6px;
+      height: 6px;
+      background: var(--accent2);
+      border-radius: 50%;
+      border: 1.5px solid var(--bg);
+    }
+
+    .add-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 18px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .2s;
+      white-space: nowrap;
+    }
+
+    .add-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+    }
+
+    .add-btn:hover {
+      background: #4a3ee6;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(91, 79, 255, .35);
+    }
+
+    .add-btn:active {
+      transform: translateY(0);
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 24px 28px;
+      flex: 1;
+    }
+
+    /* ANNOUNCE BANNER */
+    .announce-bar {
+      background: linear-gradient(90deg, #5b4fff 0%, #9b5fff 100%);
+      border-radius: var(--r);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      cursor: pointer;
+      transition: all .2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .announce-bar::before {
+      content: '';
+      position: absolute;
+      right: -30px;
+      top: -30px;
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle, rgba(255, 255, 255, .12) 0%, transparent 70%);
+    }
+
+    .announce-bar::after {
+      content: '';
+      position: absolute;
+      left: 180px;
+      bottom: -40px;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle, rgba(255, 255, 255, .08) 0%, transparent 70%);
+    }
+
+    .announce-bar:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(91, 79, 255, .32);
+    }
+
+    .announce-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, .15);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      backdrop-filter: blur(4px);
+    }
+
+    .announce-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: #fff;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .announce-text {
+      flex: 1;
+      color: #fff;
+    }
+
+    .announce-title {
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .announce-desc {
+      font-size: 12px;
+      opacity: .72;
+      margin-top: 2px;
+    }
+
+    .announce-cta {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, .75);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* STATS ROW */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      padding: 20px 22px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .28s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      border-radius: var(--r) var(--r) 0 0;
+    }
+
+    .stat-card:nth-child(1)::before {
+      background: linear-gradient(90deg, #5b4fff, #9d8fff);
+    }
+
+    .stat-card:nth-child(2)::before {
+      background: linear-gradient(90deg, #ff5b8d, #ffaa5b);
+    }
+
+    .stat-card:nth-child(3)::before {
+      background: linear-gradient(90deg, #00c9a7, #00a3ff);
+    }
+
+    .stat-card:nth-child(4)::before {
+      background: linear-gradient(90deg, #ffb800, #ff6b35);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-4px);
+      border-color: transparent;
+    }
+
+    .stat-card:nth-child(1):hover {
+      box-shadow: 0 10px 34px rgba(91, 79, 255, .2);
+    }
+
+    .stat-card:nth-child(2):hover {
+      box-shadow: 0 10px 34px rgba(255, 91, 141, .2);
+    }
+
+    .stat-card:nth-child(3):hover {
+      box-shadow: 0 10px 34px rgba(0, 201, 167, .2);
+    }
+
+    .stat-card:nth-child(4):hover {
+      box-shadow: 0 10px 34px rgba(255, 184, 0, .2);
+    }
+
+    .stat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .stat-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .stat-card:nth-child(1) .stat-icon {
+      background: #ede9ff;
+      color: #5b4fff;
+    }
+
+    .stat-card:nth-child(2) .stat-icon {
+      background: #ffe9f2;
+      color: #ff5b8d;
+    }
+
+    .stat-card:nth-child(3) .stat-icon {
+      background: #e0faf5;
+      color: #00c9a7;
+    }
+
+    .stat-card:nth-child(4) .stat-icon {
+      background: #fff8e0;
+      color: #ffb800;
+    }
+
+    .stat-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--ink3);
+    }
+
+    .stat-delta {
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .delta-up {
+      color: #00a87a;
+    }
+
+    .delta-down {
+      color: #e0365c;
+    }
+
+    .stat-bg-icon {
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      width: 76px;
+      height: 76px;
+      opacity: .055;
+    }
+
+    .stat-bg-icon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-card {
+      animation: fadeUp .5s ease both;
+    }
+
+    .stat-card:nth-child(1) {
+      animation-delay: .05s;
+    }
+
+    .stat-card:nth-child(2) {
+      animation-delay: .12s;
+    }
+
+    .stat-card:nth-child(3) {
+      animation-delay: .19s;
+    }
+
+    .stat-card:nth-child(4) {
+      animation-delay: .26s;
+    }
+
+    @keyframes cntUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stat-number {
+      animation: cntUp .5s ease both;
+    }
+
+    .stat-card:nth-child(1) .stat-number {
+      animation-delay: .15s;
+    }
+
+    .stat-card:nth-child(2) .stat-number {
+      animation-delay: .22s;
+    }
+
+    .stat-card:nth-child(3) .stat-number {
+      animation-delay: .29s;
+    }
+
+    .stat-card:nth-child(4) .stat-number {
+      animation-delay: .36s;
+    }
+
+    /* MID GRID */
+    .mid-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      overflow: hidden;
+      animation: fadeUp .5s ease both;
+    }
+
+    .mid-grid .card:first-child {
+      animation-delay: .1s;
+    }
+
+    .mid-grid .card:last-child {
+      animation-delay: .18s;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      padding: 18px 22px 14px;
+      gap: 12px;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      flex: 1;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--ink3);
+    }
+
+    .tab-row {
+      display: flex;
+      gap: 4px;
+      padding: 0 22px 14px;
+    }
+
+    .tab {
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 12.5px;
+      cursor: pointer;
+      color: var(--ink3);
+      transition: all .2s;
+    }
+
+    .tab.active {
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .tab:hover:not(.active) {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead th {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      color: var(--ink3);
+      padding: 10px 22px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      background: #fafaf8;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8f7ff;
+    }
+
+    tbody td {
+      padding: 13px 22px;
+      font-size: 13.5px;
+      color: var(--ink2);
+    }
+
+    .student-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stu-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .stu-name {
+      font-weight: 500;
+      color: var(--ink);
+      font-size: 13.5px;
+    }
+
+    .stu-id {
+      font-size: 11px;
+      color: var(--ink3);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+
+    .badge-green {
+      background: #e0faf5;
+      color: #00a87a;
+    }
+
+    .badge-amber {
+      background: #fff8e0;
+      color: #c98d00;
+    }
+
+    .badge-red {
+      background: #ffe9f0;
+      color: #d43b6a;
+    }
+
+    .badge-blue {
+      background: #e6f0ff;
+      color: #2e6de6;
+    }
+
+    /* ATTENDANCE DONUT */
+    .attend-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .attend-chart {
+      padding: 18px 22px;
+      flex: 1;
+    }
+
+    .ring-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .ring-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .ring-pct {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .ring-lbl {
+      font-size: 11px;
+      color: var(--ink3);
+    }
+
+    .attend-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      padding: 0 22px 20px;
+    }
+
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .legend-label {
+      color: var(--ink2);
+      flex: 1;
+    }
+
+    .legend-val {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* BOTTOM ROW */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+
+    .bottom-row .card:nth-child(1) {
+      animation-delay: .15s;
+    }
+
+    .bottom-row .card:nth-child(2) {
+      animation-delay: .23s;
+    }
+
+    .bottom-row .card:nth-child(3) {
+      animation-delay: .31s;
+    }
+
+    /* EVENTS */
+    .event-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .event-item:last-child {
+      border-bottom: none;
+    }
+
+    .event-item:hover {
+      background: #f8f7ff;
+    }
+
+    .event-date {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .event-day {
+      font-family: 'Syne', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .event-month {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+      opacity: .75;
+    }
+
+    .event-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .event-class {
+      font-size: 11.5px;
+      color: var(--ink3);
+      margin-top: 1px;
+    }
+
+    .event-time {
+      font-size: 11px;
+      color: var(--ink3);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* ACTIVITY */
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 11px 22px;
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+      cursor: pointer;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .activity-item:hover {
+      background: #f8f7ff;
+    }
+
+    .act-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .act-text {
+      font-size: 13px;
+      color: var(--ink2);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .act-text strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .act-time {
+      font-size: 11px;
+      color: var(--ink3);
+      margin-top: 1px;
+      white-space: nowrap;
+    }
+
+    /* PERFORMERS */
+    .perf-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 22px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background .15s;
+    }
+
+    .perf-item:last-child {
+      border-bottom: none;
+    }
+
+    .perf-item:hover {
+      background: #f8f7ff;
+    }
+
+    .perf-rank {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      width: 20px;
+      color: var(--ink3);
+      text-align: center;
+    }
+
+    .perf-rank.gold {
+      color: #ffb800;
+    }
+
+    .perf-rank.silver {
+      color: #a8aab0;
+    }
+
+    .perf-rank.bronze {
+      color: #cd7f32;
+    }
+
+    .perf-info {
+      flex: 1;
+    }
+
+    .perf-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .perf-class {
+      font-size: 11.5px;
+      color: var(--ink3);
+    }
+
+    .perf-score {
+      text-align: right;
+    }
+
+    .perf-pct {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .perf-bar-wrap {
+      width: 60px;
+      height: 4px;
+      background: var(--bg2);
+      border-radius: 4px;
+      margin-top: 4px;
+      margin-left: auto;
+    }
+
+    .perf-bar {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1.2s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    /* LIVE PILL */
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: .5;
+      }
+    }
+
+    .live-pill {
+      font-size: 11px;
+      background: #e0faf5;
+      color: #00a87a;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background: #00a87a;
+      border-radius: 50%;
+      animation: pulse 1.6s ease infinite;
+    }
+
+    /* VIEW-ALL BTN */
+    .view-all-btn {
+      font-size: 12.5px;
+      color: var(--accent);
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      transition: color .2s;
+    }
+
+    .view-all-btn:hover {
+      color: #4a3ee6;
+    }
+
+    /* ROW HOVER INDICATOR */
+    tbody tr {
+      position: relative;
+    }
+
+    tbody tr::after {
+      content: '→';
+      position: absolute;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--accent);
+      opacity: 0;
+      transition: opacity .2s;
+    }
+
+    tbody tr:hover::after {
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="shell">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3L4 7v5c0 5.25 3.4 10.15 8 11.35C16.6 22.15 20 17.25 20 12V7z" />
+          </svg>
+        </div>
+        <div>
+          <div class="logo-text">EduCore</div>
+          <div class="logo-sub">Management</div>
+        </div>
+      </div>
+
+      <div class="nav-section">Overview</div>
+      <div class="nav-item active" onclick="setActive(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        Students
+        <span class="nav-badge">1,284</span>
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </svg>
+        Classes
+      </div>
+      <div class="nav-section">Academic</div>
+      <div class="nav-item" onclick="setActive(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+        </svg>
+        Attendance
+        <span class="nav-badge">3</span>
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+        Exams &amp; Grades
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        Timetable
+      </div>
+      <div class="nav-section">Finance</div>
+      <div class="nav-item" onclick="setActive(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <line x1="12" y1="1" x2="12" y2="23" />
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+        Fee Management
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z" />
+          <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+        </svg>
+        Announcements
+      </div>
+      <div class="nav-section">Reports</div>
+      <div class="nav-item" onclick="setActive(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+        Analytics
+      </div>
+      <div class="nav-item" onclick="setActive(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        Settings
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="avatar-row">
+          <div class="avatar">AK</div>
+          <div style="flex:1">
+            <div class="avatar-name">Admin Khan</div>
+            <div class="avatar-role">Administrator</div>
+          </div>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="2"
+            stroke-linecap="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+      <div class="topbar">
+        <div class="topbar-title">Good morning, <span>Admin</span> 👋</div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input type="text" placeholder="Search students, classes, teachers…">
+        </div>
+        <div class="topbar-actions">
+          <div class="icon-btn" title="Notifications">
+            <svg viewBox="0 0 24 24">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span class="notif-dot"></span>
+          </div>
+          <div class="icon-btn" title="Messages">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            </svg>
+          </div>
+          <div class="icon-btn" title="Dark Mode" id="theme-btn" onclick="toggleTheme()">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </div>
+          <button class="add-btn"
+            onclick="alert('➕ Add Student modal — integrates with Firestore via Flutter + Riverpod')">
+            <svg viewBox="0 0 24 24">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            Add Student
+          </button>
+        </div>
+      </div>
+
+      <div class="content">
+        <!-- ANNOUNCE BANNER -->
+        <div class="announce-bar"
+          onclick="alert('📅 Mid-term exams: May 12–22, 2025\nResults entry portal opens May 25\nNotify teachers to prepare mark sheets.')">
+          <div class="announce-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z" />
+              <path d="M9 17v1a3 3 0 0 0 6 0v-1" />
+            </svg>
+          </div>
+          <div class="announce-text">
+            <div class="announce-title">📣 Mid-term exams scheduled for May 12–22, 2025</div>
+            <div class="announce-desc">Results entry portal opens May 25. Notify all teachers to prepare mark sheets
+              before May 10.</div>
+          </div>
+          <div class="announce-cta">View details →</div>
+        </div>
+
+        <!-- STATS ROW -->
+        <div class="stats-row">
+          <div class="stat-card" onclick="alert('📊 1,284 students enrolled across Grades 1–12')">
+            <div class="stat-icon"><svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg></div>
+            <div class="stat-number" id="n1">0</div>
+            <div class="stat-label">Total Students</div>
+            <div class="stat-delta delta-up">↑ 12% from last term</div>
+            <div class="stat-bg-icon"><svg viewBox="0 0 24 24" stroke="#5b4fff" fill="none" stroke-width="1">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+              </svg></div>
+          </div>
+          <div class="stat-card" onclick="alert('👩‍🏫 98 active teachers across all departments')">
+            <div class="stat-icon"><svg viewBox="0 0 24 24">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg></div>
+            <div class="stat-number" id="n2">0</div>
+            <div class="stat-label">Teachers</div>
+            <div class="stat-delta delta-up">↑ 3 new this semester</div>
+            <div class="stat-bg-icon"><svg viewBox="0 0 24 24" stroke="#ff5b8d" fill="none" stroke-width="1">
+                <circle cx="12" cy="7" r="4" />
+              </svg></div>
+          </div>
+          <div class="stat-card" onclick="alert('✅ 94.2% attendance rate across all classes today')">
+            <div class="stat-icon"><svg viewBox="0 0 24 24">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg></div>
+            <div class="stat-number" id="n3">0%</div>
+            <div class="stat-label">Attendance Rate</div>
+            <div class="stat-delta delta-down">↓ 1.2% from yesterday</div>
+            <div class="stat-bg-icon"><svg viewBox="0 0 24 24" stroke="#00c9a7" fill="none" stroke-width="1">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+              </svg></div>
+          </div>
+          <div class="stat-card" onclick="alert('💰 $142,860 fees collected this month')">
+            <div class="stat-icon"><svg viewBox="0 0 24 24">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg></div>
+            <div class="stat-number" id="n4">$0</div>
+            <div class="stat-label">Fees Collected</div>
+            <div class="stat-delta delta-up">↑ $4,200 this week</div>
+            <div class="stat-bg-icon"><svg viewBox="0 0 24 24" stroke="#ffb800" fill="none" stroke-width="1">
+                <line x1="12" y1="1" x2="12" y2="23" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg></div>
+          </div>
+        </div>
+
+        <!-- MID GRID -->
+        <div class="mid-grid">
+          <!-- STUDENTS TABLE -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Students</div>
+                <div class="card-sub">Latest 6 enrollments</div>
+              </div>
+              <button class="view-all-btn" onclick="alert('Opening full student registry…')">View all →</button>
+            </div>
+            <div class="tab-row">
+              <div class="tab active" onclick="setTab(this)">All</div>
+              <div class="tab" onclick="setTab(this)">Active</div>
+              <div class="tab" onclick="setTab(this)">At Risk</div>
+              <div class="tab" onclick="setTab(this)">New</div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Student</th>
+                  <th>Grade</th>
+                  <th>Attendance</th>
+                  <th>Status</th>
+                  <th>GPA</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  onclick="alert('📋 Aisha Rahman | #STU-0041 | Grade 10-A | GPA 3.9\nAttendance: 97% | Status: Active\n\nOpening full profile…')">
+                  <td>
+                    <div class="student-cell">
+                      <div class="stu-avatar" style="background:linear-gradient(135deg,#5b4fff,#9b5fff)">AR</div>
+                      <div>
+                        <div class="stu-name">Aisha Rahman</div>
+                        <div class="stu-id">#STU-0041</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Grade 10-A</td>
+                  <td>97%</td>
+                  <td><span class="badge badge-green">Active</span></td>
+                  <td>3.9</td>
+                </tr>
+                <tr onclick="alert('📋 Marcus Chen | #STU-0042 | Grade 11-B\nGPA: 3.7 | Attendance: 91%')">
+                  <td>
+                    <div class="student-cell">
+                      <div class="stu-avatar" style="background:linear-gradient(135deg,#00c9a7,#00a3ff)">MC</div>
+                      <div>
+                        <div class="stu-name">Marcus Chen</div>
+                        <div class="stu-id">#STU-0042</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Grade 11-B</td>
+                  <td>91%</td>
+                  <td><span class="badge badge-green">Active</span></td>
+                  <td>3.7</td>
+                </tr>
+                <tr
+                  onclick="alert('⚠️ Sofia Martínez | At Risk\nAttendance: 78% — below threshold\nRecommend counselor meeting')">
+                  <td>
+                    <div class="student-cell">
+                      <div class="stu-avatar" style="background:linear-gradient(135deg,#ff5b8d,#ffaa5b)">SM</div>
+                      <div>
+                        <div class="stu-name">Sofia Martínez</div>
+                        <div class="stu-id">#STU-0043</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Grade 9-C</td>
+                  <td>78%</td>
+                  <td><span class="badge badge-amber">At Risk</span></td>
+                  <td>2.8</td>
+                </tr>
+                <tr
+                  onclick="alert('🏆 James Okafor | Grade 12-A\nPerfect GPA: 4.0 | School Prefect\nTop performer this semester')">
+                  <td>
+                    <div class="student-cell">
+                      <div class="stu-avatar" style="background:linear-gradient(135deg,#ffb800,#ff6b35)">JO</div>
+                      <div>
+                        <div class="stu-name">James Okafor</div>
+                        <div class="stu-id">#STU-0044</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Grade 12-A</td>
+                  <td>95%</td>
+                  <td><span class="badge badge-blue">Prefect</span></td>
+                  <td>4.0</td>
+                </tr>
+                <tr onclick="alert('📋 Priya Nair | Grade 10-B | GPA 3.5')">
+                  <td>
+                    <div class="student-cell">
+                      <div class="stu-avatar" style="background:linear-gradient(135deg,#9b5fff,#5b4fff)">PN</div>
+                      <div>
+                        <div class="stu-name">Priya Nair</div>
+                        <div class="stu-id">#STU-0045</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Grade 10-B</td>
+                  <td>88%</td>
+                  <td><span class="badge badge-green">Active</span></td>
+                  <td>3.5</td>
+                </tr>
+                <tr
+                  onclick="alert('🔴 Liam Osei | Critical Alert\n5 unexplained absences this month\nAttendance: 62% | GPA falling\nParent contact required urgently')">
+                  <td>
+                    <div class="student-cell">
+                      <div class="stu-avatar" style="background:linear-gradient(135deg,#ff3a5c,#ff6b35)">LO</div>
+                      <div>
+                        <div class="stu-name">Liam Osei</div>
+                        <div class="stu-id">#STU-0046</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>Grade 8-A</td>
+                  <td>62%</td>
+                  <td><span class="badge badge-red">Absent ×5</span></td>
+                  <td>2.1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- ATTENDANCE DONUT -->
+          <div class="card attend-card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Attendance Today</div>
+                <div class="card-sub">Apr 20, 2025 · All Classes</div>
+              </div>
+            </div>
+            <div class="attend-chart">
+              <div class="ring-wrap">
+                <svg width="164" height="164" viewBox="0 0 164 164">
+                  <circle cx="82" cy="82" r="64" fill="none" stroke="#f0eeff" stroke-width="16" />
+                  <circle cx="82" cy="82" r="64" fill="none" stroke="#e0faf5" stroke-width="16"
+                    stroke-dasharray="402 402" stroke-dashoffset="402" transform="rotate(-90 82 82)"
+                    id="ring-excused" />
+                  <circle cx="82" cy="82" r="64" fill="none" stroke="#ffb800" stroke-width="16"
+                    stroke-dasharray="402 402" stroke-dashoffset="402" stroke-linecap="round"
+                    transform="rotate(-90 82 82)" id="ring-late" />
+                  <circle cx="82" cy="82" r="64" fill="none" stroke="#ff5b8d" stroke-width="16"
+                    stroke-dasharray="402 402" stroke-dashoffset="402" stroke-linecap="round"
+                    transform="rotate(-90 82 82)" id="ring-absent" />
+                  <circle cx="82" cy="82" r="64" fill="none" stroke="#5b4fff" stroke-width="16"
+                    stroke-dasharray="402 402" stroke-dashoffset="402" stroke-linecap="round"
+                    transform="rotate(-90 82 82)" id="ring-present"
+                    style="transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)" />
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-pct">94%</div>
+                  <div class="ring-lbl">Present</div>
+                </div>
+              </div>
+            </div>
+            <div class="attend-legend">
+              <div class="legend-row">
+                <div class="legend-dot" style="background:#5b4fff"></div>
+                <div class="legend-label">Present</div>
+                <div class="legend-val">1,207</div>
+              </div>
+              <div class="legend-row">
+                <div class="legend-dot" style="background:#ff5b8d"></div>
+                <div class="legend-label">Absent</div>
+                <div class="legend-val">52</div>
+              </div>
+              <div class="legend-row">
+                <div class="legend-dot" style="background:#ffb800"></div>
+                <div class="legend-label">Late</div>
+                <div class="legend-val">25</div>
+              </div>
+              <div class="legend-row">
+                <div class="legend-dot" style="background:#00c9a7"></div>
+                <div class="legend-label">Excused</div>
+                <div class="legend-val">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW -->
+        <div class="bottom-row">
+          <!-- UPCOMING EXAMS -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Upcoming Exams</div>
+              <button class="view-all-btn" onclick="alert('Full exam schedule with 22 upcoming assessments')">View
+                all</button>
+            </div>
+            <div class="event-item"
+              onclick="alert('📝 Mathematics Mid-Term\nGrade 10 · All Sections · Hall A\nDate: May 12 | Time: 9:00 AM\nInvigilator: Mrs. Fatima')">
+              <div class="event-date" style="background:#ede9ff;">
+                <div class="event-day" style="color:#5b4fff;">12</div>
+                <div class="event-month" style="color:#5b4fff;">May</div>
+              </div>
+              <div style="flex:1">
+                <div class="event-name">Mathematics Mid-Term</div>
+                <div class="event-class">Grade 10 · All Sections</div>
+              </div>
+              <div class="event-time">9:00 AM</div>
+            </div>
+            <div class="event-item"
+              onclick="alert('📝 English Literature\nGrade 11-A, 11-B · Hall B\nDate: May 14 | 11:00 AM')">
+              <div class="event-date" style="background:#ffe9f2;">
+                <div class="event-day" style="color:#ff5b8d;">14</div>
+                <div class="event-month" style="color:#ff5b8d;">May</div>
+              </div>
+              <div style="flex:1">
+                <div class="event-name">English Literature</div>
+                <div class="event-class">Grade 11-A, 11-B</div>
+              </div>
+              <div class="event-time">11:00 AM</div>
+            </div>
+            <div class="event-item"
+              onclick="alert('📝 Physics Final Exam\nGrade 12-A · Hall B\nDate: May 18 | 2:00 PM')">
+              <div class="event-date" style="background:#e0faf5;">
+                <div class="event-day" style="color:#00c9a7;">18</div>
+                <div class="event-month" style="color:#00c9a7;">May</div>
+              </div>
+              <div style="flex:1">
+                <div class="event-name">Physics Final Exam</div>
+                <div class="event-class">Grade 12-A · Hall B</div>
+              </div>
+              <div class="event-time">2:00 PM</div>
+            </div>
+            <div class="event-item"
+              onclick="alert('📝 Chemistry Mid-Term\nGrade 11 All Sections\nDate: May 22 | 9:00 AM')">
+              <div class="event-date" style="background:#fff8e0;">
+                <div class="event-day" style="color:#ffb800;">22</div>
+                <div class="event-month" style="color:#ffb800;">May</div>
+              </div>
+              <div style="flex:1">
+                <div class="event-name">Chemistry Mid-Term</div>
+                <div class="event-class">Grade 11 · All Sections</div>
+              </div>
+              <div class="event-time">9:00 AM</div>
+            </div>
+          </div>
+
+          <!-- RECENT ACTIVITY -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Recent Activity</div>
+              <div class="live-pill">
+                <div class="live-dot"></div>Live
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-dot" style="background:#5b4fff"></div>
+              <div>
+                <div class="act-text"><strong>Grade 10-A</strong> attendance marked by Mr. Hassan</div>
+                <div class="act-time">2 min ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-dot" style="background:#00c9a7"></div>
+              <div>
+                <div class="act-text"><strong>Aisha Rahman</strong> scored 94% in Math quiz</div>
+                <div class="act-time">15 min ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-dot" style="background:#ff5b8d"></div>
+              <div>
+                <div class="act-text"><strong>New student</strong> Kwame Asante enrolled in Grade 8-B</div>
+                <div class="act-time">1 hr ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-dot" style="background:#ffb800"></div>
+              <div>
+                <div class="act-text"><strong>Fee payment</strong> received from Marcus Chen ($450)</div>
+                <div class="act-time">2 hr ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-dot" style="background:#9b5fff"></div>
+              <div>
+                <div class="act-text"><strong>Timetable</strong> updated for Grade 12-A by Admin</div>
+                <div class="act-time">3 hr ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="act-dot" style="background:#00a3ff"></div>
+              <div>
+                <div class="act-text"><strong>Report card</strong> PDF generated for Grade 11-B (32 students)</div>
+                <div class="act-time">5 hr ago</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TOP PERFORMERS -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Top Performers</div>
+              <div style="font-size:11px;color:var(--ink3);">This semester</div>
+            </div>
+            <div class="perf-item"
+              onclick="alert('🥇 James Okafor\nGrade 12-A | School Prefect\nOverall: 98.5% | Rank: #1\nStrengths: Mathematics, Physics')">
+              <div class="perf-rank gold">1</div>
+              <div class="stu-avatar"
+                style="background:linear-gradient(135deg,#ffb800,#ff6b35);width:30px;height:30px;font-size:10px;flex-shrink:0;">
+                JO</div>
+              <div class="perf-info">
+                <div class="perf-name">James Okafor</div>
+                <div class="perf-class">Grade 12-A</div>
+              </div>
+              <div class="perf-score">
+                <div class="perf-pct" style="color:#ffb800;">98.5%</div>
+                <div class="perf-bar-wrap">
+                  <div class="perf-bar" id="pb1" style="width:0%;background:linear-gradient(90deg,#ffb800,#ff6b35);">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="perf-item"
+              onclick="alert('🥈 Aisha Rahman\nGrade 10-A | Overall: 96.2%\nStrengths: Sciences, English')">
+              <div class="perf-rank silver">2</div>
+              <div class="stu-avatar"
+                style="background:linear-gradient(135deg,#5b4fff,#9b5fff);width:30px;height:30px;font-size:10px;flex-shrink:0;">
+                AR</div>
+              <div class="perf-info">
+                <div class="perf-name">Aisha Rahman</div>
+                <div class="perf-class">Grade 10-A</div>
+              </div>
+              <div class="perf-score">
+                <div class="perf-pct" style="color:#5b4fff;">96.2%</div>
+                <div class="perf-bar-wrap">
+                  <div class="perf-bar" id="pb2" style="width:0%;background:linear-gradient(90deg,#5b4fff,#9b5fff);">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="perf-item" onclick="alert('🥉 Priya Nair\nGrade 10-B | Overall: 93.8%')">
+              <div class="perf-rank bronze">3</div>
+              <div class="stu-avatar"
+                style="background:linear-gradient(135deg,#9b5fff,#5b4fff);width:30px;height:30px;font-size:10px;flex-shrink:0;">
+                PN</div>
+              <div class="perf-info">
+                <div class="perf-name">Priya Nair</div>
+                <div class="perf-class">Grade 10-B</div>
+              </div>
+              <div class="perf-score">
+                <div class="perf-pct" style="color:#9b5fff;">93.8%</div>
+                <div class="perf-bar-wrap">
+                  <div class="perf-bar" id="pb3" style="width:0%;background:linear-gradient(90deg,#9b5fff,#5b4fff);">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="perf-item" onclick="alert('Marcus Chen | Grade 11-B | 91.4%')">
+              <div class="perf-rank">4</div>
+              <div class="stu-avatar"
+                style="background:linear-gradient(135deg,#00c9a7,#00a3ff);width:30px;height:30px;font-size:10px;flex-shrink:0;">
+                MC</div>
+              <div class="perf-info">
+                <div class="perf-name">Marcus Chen</div>
+                <div class="perf-class">Grade 11-B</div>
+              </div>
+              <div class="perf-score">
+                <div class="perf-pct" style="color:#00c9a7;">91.4%</div>
+                <div class="perf-bar-wrap">
+                  <div class="perf-bar" id="pb4" style="width:0%;background:linear-gradient(90deg,#00c9a7,#00a3ff);">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="perf-item" onclick="alert('Lena Volkov | Grade 9-A | 90.1%')">
+              <div class="perf-rank">5</div>
+              <div class="stu-avatar"
+                style="background:linear-gradient(135deg,#ff5b8d,#ffaa5b);width:30px;height:30px;font-size:10px;flex-shrink:0;">
+                LV</div>
+              <div class="perf-info">
+                <div class="perf-name">Lena Volkov</div>
+                <div class="perf-class">Grade 9-A</div>
+              </div>
+              <div class="perf-score">
+                <div class="perf-pct" style="color:#ff5b8d;">90.1%</div>
+                <div class="perf-bar-wrap">
+                  <div class="perf-bar" id="pb5" style="width:0%;background:linear-gradient(90deg,#ff5b8d,#ffaa5b);">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* NAV ACTIVE */
+    function setActive(el) { document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active')); el.classList.add('active'); }
+    function setTab(el) { el.closest('.tab-row').querySelectorAll('.tab').forEach(t => t.classList.remove('active')); el.classList.add('active'); }
+
+    /* ANIMATED COUNTERS */
+    function animCount(id, target, prefix, suffix, duration) {
+      const el = document.getElementById(id); if (!el) return;
+      const start = performance.now();
+      (function step(now) {
+        const p = Math.min((now - start) / duration, 1);
+        const e = 1 - Math.pow(1 - p, 3);
+        const v = Math.round(e * target);
+        el.textContent = prefix + (id === 'n4' ? v.toLocaleString() : v) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      })(start);
+    }
+    setTimeout(() => {
+      animCount('n1', 1284, '', '', 1200);
+      animCount('n2', 98, '', '', 900);
+      animCount('n3', 94, '', '%', 1100);
+      animCount('n4', 142860, '$', '', 1400);
+    }, 350);
+
+    /* DONUT ANIMATION */
+    setTimeout(() => {
+      const C = 2 * Math.PI * 64; // circumference at r=64
+      const p = document.getElementById('ring-present');
+      const a = document.getElementById('ring-absent');
+      const l = document.getElementById('ring-late');
+      // present=94%, absent=4%, late=2%
+      if (p) { p.style.strokeDasharray = `${C * 0.94} ${C}`; p.style.strokeDashoffset = '0'; p.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1)'; }
+      if (a) { a.style.strokeDasharray = `${C * 0.04} ${C}`; a.style.strokeDashoffset = `${-(C * 0.94)}`; a.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1) .15s'; }
+      if (l) { l.style.strokeDasharray = `${C * 0.02} ${C}`; l.style.strokeDashoffset = `${-(C * 0.98)}`; l.style.transition = 'stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1) .3s'; }
+    }, 450);
+
+    /* PERFORMANCE BARS */
+    setTimeout(() => {
+      [['pb1', 99], ['pb2', 96], ['pb3', 94], ['pb4', 91], ['pb5', 90]].forEach(([id, w]) => {
+        const el = document.getElementById(id);
+        if (el) el.style.width = w + '%';
+      });
+    }, 600);
+
+    /* DARK MODE TOGGLE */
+    function toggleTheme() {
+      const r = document.documentElement;
+      const isDark = r.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        r.removeAttribute('data-theme');
+        document.documentElement.style.setProperty('--ink', '#0f0f12');
+        document.documentElement.style.setProperty('--ink2', '#3a3a4a');
+        document.documentElement.style.setProperty('--ink3', '#8888a0');
+        document.documentElement.style.setProperty('--bg', '#f4f3f0');
+        document.documentElement.style.setProperty('--card', '#ffffff');
+        document.documentElement.style.setProperty('--border', 'rgba(0,0,0,0.07)');
+      } else {
+        r.setAttribute('data-theme', 'dark');
+        document.documentElement.style.setProperty('--ink', '#f0eff0');
+        document.documentElement.style.setProperty('--ink2', '#c4c4d0');
+        document.documentElement.style.setProperty('--ink3', '#7070a0');
+        document.documentElement.style.setProperty('--bg', '#0f0f14');
+        document.documentElement.style.setProperty('--card', '#1a1a24');
+        document.documentElement.style.setProperty('--border', 'rgba(255,255,255,0.07)');
+      }
+    }
+
+    /* KEYBOARD SHORTCUTS HINT */
+    console.log('%cEduCore SMS Dashboard — click any row or stat for details, use the theme button for dark mode!', 'color:#5b4fff;font-family:Syne;font-weight:700;font-size:14px;');
+  </script>
+</body>
+
+</html>
